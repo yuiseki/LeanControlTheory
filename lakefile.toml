@@ -1,0 +1,17 @@
+name = "lean-control-theory"
+version = "0.1.0"
+defaultTargets = ["LeanControlTheory"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LeanControlTheory"
+globs = ["LeanControlTheory.*"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
