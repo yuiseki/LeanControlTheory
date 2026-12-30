@@ -32,6 +32,12 @@ lower one (`entrySpeed_spec`).
   (`lag_passable_of_peak_le`) and `P' ≤ c + a₁ θ² / 2` is necessary
   (`lag_peak_le_of_passable`): a lag acts like a reaction that is later by `θ`.
 
+## Controllers in steps
+
+`Discrete.lean`: integrals that assume a fixed step (`fixed_step_error`, `fixed_step_ratio`), limits and anti-windup (`pid_integral_mem`,
+`pid_held`, `clamped_unwind`), held inputs (`held_input_error`), stopping with an uncertain estimate (`stop_safe_iff`, `stop_point_const`),
+corrections of the estimate and the integral (`reset_jump`, `reset_bumpless`).
+
 ## What is not claimed
 
 - The conditions say that some admissible motion exists. They do not say that a
