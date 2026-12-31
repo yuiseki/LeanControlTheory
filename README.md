@@ -38,8 +38,21 @@ lower one (`entrySpeed_spec`).
 `pid_held`, `clamped_unwind`), held inputs (`held_input_error`), stopping with an uncertain estimate (`stop_safe_iff`, `stop_point_const`),
 corrections of the estimate and the integral (`reset_jump`, `reset_bumpless`).
 
+## Going on with an uncertain estimate
+
+`Phase.lean`: the controller knows only a set that contains the state. If it goes on only when every state of the set stays where
+braking is still possible, and brakes otherwise, the vehicle is safe for ever, however the estimate jumps or is delayed
+(`supervised_safe`, `never_passes`); no weaker test will do (`permission_necessary`). How the set grows without observations
+(`coast_error_le`), and thresholds: entering and leaving a phase must be twice the error apart, exactly (`no_chatter`, `chatter`).
+
+`Correction.lean`: the integral after a jump of the estimate: left alone it can force an overshoot (`overshoot_of_same_integral`), moved to
+hide the jump it has to be worked off (`bumpless_balance`), and corrections in one direction fill it without bound
+(`bumpless_unbounded`).
+
 ## What is not claimed
 
+- That the set of possible states contains the truth is an assumption. A bound for noise that holds only
+  with some probability gives safety only with that probability.
 - The conditions say that some admissible motion exists. They do not say that a
   given controller finds it.
 - `y₀`, `Δ` and `T` are known to the motion. Other axes are left out, also where

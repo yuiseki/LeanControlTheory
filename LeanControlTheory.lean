@@ -1,3 +1,5 @@
 import LeanControlTheory.Passage
 import LeanControlTheory.Lag
 import LeanControlTheory.Discrete
+import LeanControlTheory.Phase
+import LeanControlTheory.Correction
